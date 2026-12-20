@@ -680,10 +680,51 @@ a.hero-info-value:hover {
 }
 
 @media (max-width: 720px) {
+  .hero {
+    align-items: flex-end;
+  }
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 13, 18, 0.25) 0%,
+      rgba(10, 13, 18, 0.55) 42%,
+      rgba(10, 13, 18, 0.92) 100%
+    );
+  }
+  .hero-content {
+    padding-block: 2rem 4.75rem; /* Keep clear of floating WhatsApp icon */
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 0.75rem;
+  }
+  .hero-title {
+    font-size: clamp(1.95rem, 8.2vw, 2.5rem);
+    margin-bottom: 0.75rem;
+  }
+  .hero-desc {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
   .hero-info-bar {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+  }
+  /* Hide duplicate Service Areas & long address on mobile to keep hero clean */
+  .hero-info-item:first-child,
+  .hero-info-item:last-child {
+    display: none;
+  }
+  .hero-info-label {
+    font-size: 0.6875rem;
+  }
+  .hero-info-value {
+    font-size: 1rem;
+    font-weight: 600;
   }
 }
 
