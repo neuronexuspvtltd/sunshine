@@ -634,6 +634,48 @@ dialog::backdrop {
   max-width: 60ch;
 }
 
+.hero-info-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  justify-content: start;
+  gap: 1.25rem 2.75rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(191, 197, 204, 0.24);
+}
+
+.hero-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hero-info-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-blue-bright);
+}
+
+.hero-info-value {
+  font-size: 0.9375rem;
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+a.hero-info-value:hover {
+  color: var(--color-blue-bright);
+}
+
+@media (max-width: 720px) {
+  .hero-info-bar {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+}
+
 /* Page Banner (Inner Pages) */
 .page-banner {
   background: linear-gradient(135deg, #0E1218 0%, #202731 100%);
