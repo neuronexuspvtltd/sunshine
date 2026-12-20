@@ -145,6 +145,28 @@
   }
 
   /* --------------------------------------------------------------------------
+     3b. Horizontal Service Card Slider Controls (Manual Only)
+     -------------------------------------------------------------------------- */
+  const serviceSlider = document.getElementById('service-slider');
+  const servicePrev = document.getElementById('service-prev');
+  const serviceNext = document.getElementById('service-next');
+
+  if (serviceSlider && servicePrev && serviceNext) {
+    const getScrollStep = () => {
+      const card = serviceSlider.querySelector('.service-card');
+      return card ? card.getBoundingClientRect().width + 20 : 320;
+    };
+
+    servicePrev.addEventListener('click', () => {
+      serviceSlider.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+    });
+
+    serviceNext.addEventListener('click', () => {
+      serviceSlider.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
      4. Gallery Category Filtering & Lightbox
      -------------------------------------------------------------------------- */
   const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');

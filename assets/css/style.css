@@ -812,6 +812,83 @@ a.hero-info-value:hover {
   .grid-4 { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* Horizontal Side-by-Side Service Card Slider (Manual Scroll + Snap) */
+.service-slider-wrap {
+  position: relative;
+}
+
+.service-slider-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.slider-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-light);
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.slider-arrow:hover {
+  background-color: var(--color-blue);
+  border-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+.service-slider {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 0.75rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-blue) #E2E7EE;
+}
+
+.service-slider::-webkit-scrollbar {
+  height: 5px;
+}
+
+.service-slider::-webkit-scrollbar-track {
+  background: #E2E7EE;
+  border-radius: 999px;
+}
+
+.service-slider::-webkit-scrollbar-thumb {
+  background: var(--color-blue);
+  border-radius: 999px;
+}
+
+.service-slider .service-card {
+  flex: 0 0 84%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .service-slider .service-card {
+    flex: 0 0 46%;
+  }
+}
+
+@media (min-width: 960px) {
+  .service-slider .service-card {
+    flex: 0 0 calc(32% - 0.5rem);
+  }
+}
+
 /* Service Cards */
 .service-card {
   display: flex;
