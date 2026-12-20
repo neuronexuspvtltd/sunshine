@@ -1,0 +1,6 @@
+includes/
+.htaccess
+configure-site.sh
+.DS_Store
+Thumbs.db
+*.log

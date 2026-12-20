@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 Disallow: /includes/
 
 Sitemap: https://YOUR-DOMAIN.COM/sitemap.xml

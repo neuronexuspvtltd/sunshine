@@ -232,25 +232,12 @@
   }
 
   /* --------------------------------------------------------------------------
-     5. Contact Enquiry Form — Validation & PHP Submission
+     5. Contact Enquiry Form — Validation & Serverless API Submission
      -------------------------------------------------------------------------- */
   const enquiryForm = document.getElementById('enquiry-form');
   if (enquiryForm) {
-    const csrfInput = document.getElementById('csrf_token');
     const statusBox = document.getElementById('form-status');
     const submitBtn = document.getElementById('submit-btn');
-
-    // Fetch CSRF token from PHP backend
-    fetch('/includes/contact-form.php?action=csrf', { credentials: 'same-origin' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && data.csrf_token && csrfInput) {
-          csrfInput.value = data.csrf_token;
-        }
-      })
-      .catch(() => {
-        // Static preview without PHP server; handled gracefully on submit
-      });
 
     const fields = Array.from(enquiryForm.querySelectorAll('input[required], select[required], textarea[required]'));
 
@@ -326,10 +313,11 @@
 
       try {
         const formData = new FormData(enquiryForm);
+        const payload = Object.fromEntries(formData.entries());
         const response = await fetch(enquiryForm.action, {
           method: 'POST',
-          body: formData,
-          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
         });
 
         const result = await response.json();
@@ -340,9 +328,6 @@
             statusBox.classList.add('form-status--success');
             statusBox.textContent = result.message;
             enquiryForm.reset();
-            if (result.csrf_token && csrfInput) {
-              csrfInput.value = result.csrf_token;
-            }
           } else {
             statusBox.classList.add('form-status--error');
             statusBox.textContent = result.message || 'Unable to submit your enquiry. Please call or WhatsApp us directly.';
