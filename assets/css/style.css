@@ -629,10 +629,7 @@ dialog::backdrop {
 .hero-inline-link {
   color: var(--color-white);
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--color-blue-bright);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-decoration: none;
   transition: color var(--transition-fast);
 }
 
