@@ -812,7 +812,7 @@ a.hero-info-value:hover {
   .grid-4 { grid-template-columns: repeat(4, 1fr); }
 }
 
-/* Horizontal Side-by-Side Service Card Slider (Manual Scroll + Snap) */
+/* Horizontal Side-by-Side Service Card Slider (Mobile ONLY; normal grid on Tablet/Desktop) */
 .service-slider-wrap {
   position: relative;
 }
@@ -878,14 +878,24 @@ a.hero-info-value:hover {
 }
 
 @media (min-width: 640px) {
+  .service-slider-controls {
+    display: none;
+  }
+  .service-slider {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
   .service-slider .service-card {
-    flex: 0 0 46%;
+    flex: auto;
   }
 }
 
 @media (min-width: 960px) {
-  .service-slider .service-card {
-    flex: 0 0 calc(32% - 0.5rem);
+  .service-slider {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
