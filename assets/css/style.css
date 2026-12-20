@@ -626,44 +626,18 @@ dialog::backdrop {
   color: var(--color-blue-bright);
 }
 
-.hero-services {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 1.15rem;
-}
-
-.hero-service-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.875rem;
+.hero-inline-link {
+  color: var(--color-white);
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--color-white);
-  background-color: rgba(12, 16, 22, 0.62);
-  border: 1px solid rgba(191, 197, 204, 0.34);
-  border-radius: var(--radius-sm);
-  backdrop-filter: blur(4px);
-  text-decoration: none;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+  text-decoration: underline;
+  text-decoration-color: var(--color-blue-bright);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color var(--transition-fast);
 }
 
-.hero-service-tag::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--color-blue-bright);
-  flex-shrink: 0;
-}
-
-.hero-service-tag:hover {
-  color: var(--color-white);
-  border-color: var(--color-blue-bright);
-  background-color: rgba(0, 108, 224, 0.28);
-  transform: translateY(-1px);
+.hero-inline-link:hover {
+  color: var(--color-blue-bright);
 }
 
 .hero-desc {
