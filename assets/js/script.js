@@ -11,36 +11,45 @@
      -------------------------------------------------------------------------- */
   const pageLoader = document.getElementById('page-loader');
   if (pageLoader) {
-    const startTime = Date.now();
-    const minVisibleMs = 1600;
-    let dismissed = false;
-
-    const hideLoader = () => {
-      if (dismissed) return;
-      dismissed = true;
-      pageLoader.classList.add('is-hidden');
-      pageLoader.setAttribute('aria-hidden', 'true');
-      setTimeout(() => {
-        if (pageLoader.parentNode) {
-          pageLoader.parentNode.removeChild(pageLoader);
-        }
-      }, 680);
-    };
-
-    const scheduleHide = () => {
-      const elapsed = Date.now() - startTime;
-      const wait = Math.max(0, minVisibleMs - elapsed);
-      setTimeout(hideLoader, wait);
-    };
-
-    if (document.readyState === 'complete') {
-      scheduleHide();
+    if (document.documentElement.classList.contains('skip-loader')) {
+      if (pageLoader.parentNode) pageLoader.parentNode.removeChild(pageLoader);
     } else {
-      window.addEventListener('load', scheduleHide, { once: true });
-    }
+      try {
+        sessionStorage.setItem('sunshine_loaded', '1');
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+      const startTime = Date.now();
+      const minVisibleMs = 1600;
+      let dismissed = false;
 
-    // Safety fallback so slow external assets never trap the user
-    setTimeout(hideLoader, 4000);
+      const hideLoader = () => {
+        if (dismissed) return;
+        dismissed = true;
+        pageLoader.classList.add('is-hidden');
+        pageLoader.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (pageLoader.parentNode) {
+            pageLoader.parentNode.removeChild(pageLoader);
+          }
+        }, 680);
+      };
+
+      const scheduleHide = () => {
+        const elapsed = Date.now() - startTime;
+        const wait = Math.max(0, minVisibleMs - elapsed);
+        setTimeout(hideLoader, wait);
+      };
+
+      if (document.readyState === 'complete') {
+        scheduleHide();
+      } else {
+        window.addEventListener('load', scheduleHide, { once: true });
+      }
+
+      // Safety fallback so slow external assets never trap the user
+      setTimeout(hideLoader, 4000);
+    }
   }
 
   /* --------------------------------------------------------------------------

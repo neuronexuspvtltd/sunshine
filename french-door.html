@@ -88,6 +88,17 @@
   ]
   </script>
   <noscript><style>#page-loader{display:none!important;}</style></noscript>
+  <script>
+    (function(){
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var isReload = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+        if (sessionStorage.getItem('sunshine_loaded') && !isReload) {
+          document.documentElement.classList.add('skip-loader');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div id="page-loader" class="page-loader" role="status" aria-label="Loading Sunshine Aluminium And Steel">

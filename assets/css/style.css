@@ -1449,6 +1449,11 @@ textarea.form-control {
   transition: opacity 620ms ease, visibility 620ms ease;
 }
 
+/* Skip preloader immediately on internal page navigation (0ms flash) */
+.skip-loader #page-loader {
+  display: none !important;
+}
+
 .page-loader.is-hidden {
   opacity: 0;
   visibility: hidden;

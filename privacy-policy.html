@@ -21,6 +21,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <noscript><style>#page-loader{display:none!important;}</style></noscript>
+  <script>
+    (function(){
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var isReload = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+        if (sessionStorage.getItem('sunshine_loaded') && !isReload) {
+          document.documentElement.classList.add('skip-loader');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div id="page-loader" class="page-loader" role="status" aria-label="Loading Sunshine Aluminium And Steel">
