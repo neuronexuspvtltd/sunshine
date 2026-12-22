@@ -191,11 +191,14 @@
     let paused = false;
     let currentIdx = 0;
 
-    const resetToStartIfCloned = () => {
-      if (currentIdx >= totalReal) {
-        currentIdx = 0;
-        processSlider.scrollTo({ left: 0, behavior: 'auto' });
-      }
+    const instantResetToStart = () => {
+      const prevBehavior = processSlider.style.scrollBehavior;
+      processSlider.style.scrollBehavior = 'auto';
+      processSlider.scrollLeft = 0;
+      // Force reflow so browser applies instant jump before restoring smooth behavior
+      void processSlider.offsetWidth;
+      processSlider.style.scrollBehavior = prevBehavior;
+      currentIdx = 0;
     };
 
     const advanceProcess = () => {
@@ -206,20 +209,19 @@
       // Sync index with manual swipes
       currentIdx = Math.round(processSlider.scrollLeft / cardWidth);
       if (currentIdx >= totalReal) {
-        resetToStartIfCloned();
+        instantResetToStart();
       }
 
       currentIdx += 1;
       processSlider.scrollTo({ left: currentIdx * cardWidth, behavior: 'smooth' });
 
-      // After sliding smoothly onto the cloned Step 01, jump silently back to real Step 01
+      // Wait until the smooth slide lands on cloned Step 01, then snap invisibly to real Step 01
       if (currentIdx === totalReal) {
         setTimeout(() => {
           if (mobileMQ.matches && currentIdx === totalReal) {
-            currentIdx = 0;
-            processSlider.scrollTo({ left: 0, behavior: 'auto' });
+            instantResetToStart();
           }
-        }, 550);
+        }, 700);
       }
     };
 
@@ -242,7 +244,7 @@
         const cardWidth = processSlider.clientWidth;
         if (cardWidth) {
           currentIdx = Math.round(processSlider.scrollLeft / cardWidth);
-          if (currentIdx >= totalReal) resetToStartIfCloned();
+          if (currentIdx >= totalReal) instantResetToStart();
         }
         paused = false;
       }, 1500);
