@@ -171,24 +171,55 @@
   setupHorizontalSlider('why-slider', 'why-prev', 'why-next');
 
   /* --------------------------------------------------------------------------
-     3c. Four-Step Work Process Auto-Slider (Mobile Only, pauses on touch)
+     3c. Four-Step Work Process Seamless Infinite Loop (Mobile Only)
      -------------------------------------------------------------------------- */
   const processSlider = document.getElementById('process-slider');
   if (processSlider && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const mobileMQ = window.matchMedia('(max-width: 639px)');
+    const realCards = Array.from(processSlider.querySelectorAll('.step-card'));
+    const totalReal = realCards.length;
+
+    // Clone first card for seamless forward-only looping on mobile (hidden on desktop via CSS)
+    if (totalReal > 1 && !processSlider.querySelector('[data-clone="true"]')) {
+      const firstClone = realCards[0].cloneNode(true);
+      firstClone.setAttribute('data-clone', 'true');
+      firstClone.setAttribute('aria-hidden', 'true');
+      processSlider.appendChild(firstClone);
+    }
+
     let timer = null;
     let paused = false;
+    let currentIdx = 0;
+
+    const resetToStartIfCloned = () => {
+      if (currentIdx >= totalReal) {
+        currentIdx = 0;
+        processSlider.scrollTo({ left: 0, behavior: 'auto' });
+      }
+    };
 
     const advanceProcess = () => {
       if (paused || !mobileMQ.matches) return;
-      const card = processSlider.querySelector('.step-card');
-      const step = card ? card.getBoundingClientRect().width + 16 : 300;
-      const maxScroll = processSlider.scrollWidth - processSlider.clientWidth;
+      const cardWidth = processSlider.clientWidth;
+      if (!cardWidth) return;
 
-      if (processSlider.scrollLeft >= maxScroll - 8) {
-        processSlider.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        processSlider.scrollBy({ left: step, behavior: 'smooth' });
+      // Sync index with manual swipes
+      currentIdx = Math.round(processSlider.scrollLeft / cardWidth);
+      if (currentIdx >= totalReal) {
+        resetToStartIfCloned();
+      }
+
+      currentIdx += 1;
+      processSlider.scrollTo({ left: currentIdx * cardWidth, behavior: 'smooth' });
+
+      // After sliding smoothly onto the cloned Step 01, jump silently back to real Step 01
+      if (currentIdx === totalReal) {
+        setTimeout(() => {
+          if (mobileMQ.matches && currentIdx === totalReal) {
+            currentIdx = 0;
+            processSlider.scrollTo({ left: 0, behavior: 'auto' });
+          }
+        }, 550);
       }
     };
 
@@ -201,11 +232,20 @@
         clearInterval(timer);
         timer = null;
       }
+      currentIdx = 0;
+      processSlider.scrollLeft = 0;
     };
 
     processSlider.addEventListener('touchstart', () => { paused = true; }, { passive: true });
     processSlider.addEventListener('touchend', () => {
-      setTimeout(() => { paused = false; }, 2000);
+      setTimeout(() => {
+        const cardWidth = processSlider.clientWidth;
+        if (cardWidth) {
+          currentIdx = Math.round(processSlider.scrollLeft / cardWidth);
+          if (currentIdx >= totalReal) resetToStartIfCloned();
+        }
+        paused = false;
+      }, 1500);
     }, { passive: true });
     processSlider.addEventListener('pointerenter', () => { paused = true; });
     processSlider.addEventListener('pointerleave', () => { paused = false; });
