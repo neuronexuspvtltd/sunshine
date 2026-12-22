@@ -145,26 +145,30 @@
   }
 
   /* --------------------------------------------------------------------------
-     3b. Horizontal Service Card Slider Controls (Manual Only)
+     3b. Horizontal Card Sliders (Mobile Only — Manual Controls)
      -------------------------------------------------------------------------- */
-  const serviceSlider = document.getElementById('service-slider');
-  const servicePrev = document.getElementById('service-prev');
-  const serviceNext = document.getElementById('service-next');
+  const setupHorizontalSlider = (sliderId, prevId, nextId) => {
+    const slider = document.getElementById(sliderId);
+    const prevBtn = document.getElementById(prevId);
+    const nextBtn = document.getElementById(nextId);
+    if (!slider || !prevBtn || !nextBtn) return;
 
-  if (serviceSlider && servicePrev && serviceNext) {
     const getScrollStep = () => {
-      const card = serviceSlider.querySelector('.service-card');
+      const card = slider.querySelector('.service-card, .feature-card');
       return card ? card.getBoundingClientRect().width + 20 : 320;
     };
 
-    servicePrev.addEventListener('click', () => {
-      serviceSlider.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+    prevBtn.addEventListener('click', () => {
+      slider.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
     });
 
-    serviceNext.addEventListener('click', () => {
-      serviceSlider.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+    nextBtn.addEventListener('click', () => {
+      slider.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
     });
-  }
+  };
+
+  setupHorizontalSlider('service-slider', 'service-prev', 'service-next');
+  setupHorizontalSlider('why-slider', 'why-prev', 'why-next');
 
   /* --------------------------------------------------------------------------
      4. Gallery Category Filtering & Lightbox
