@@ -1787,6 +1787,25 @@ body {
   }
 }
 
+/* Tighten intro paragraph spacing on mobile only (desktop untouched) */
+@media (max-width: 639px) {
+  .intro-section .section-header {
+    margin-bottom: 0.9rem;
+  }
+  .intro-section .section-lead {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .intro-section .grid-2 {
+    gap: 0.85rem;
+  }
+  .intro-section .grid-2 p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+}
+
 /* Mobile & Small Tablets (<= 640px) */
 @media (max-width: 640px) {
   .hero {
