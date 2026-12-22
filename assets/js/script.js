@@ -153,10 +153,7 @@
     const nextBtn = document.getElementById(nextId);
     if (!slider || !prevBtn || !nextBtn) return;
 
-    const getScrollStep = () => {
-      const card = slider.querySelector('.service-card, .feature-card');
-      return card ? card.getBoundingClientRect().width + 20 : 320;
-    };
+    const getScrollStep = () => slider.clientWidth || 320;
 
     prevBtn.addEventListener('click', () => {
       slider.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
