@@ -899,11 +899,14 @@ a.hero-info-value:hover {
   }
 }
 
-/* Why Choose Us: 2-card side-by-side horizontal slider (Mobile ONLY) */
+/* Why Choose Us: 2-row horizontal card slider (Mobile ONLY; exact screenshot layout) */
 @media (max-width: 639px) {
   .feature-slider-mobile {
-    display: flex;
-    gap: 0.85rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 88%;
+    gap: 1rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
@@ -924,18 +927,7 @@ a.hero-info-value:hover {
     border-radius: 999px;
   }
   .feature-slider-mobile .feature-card {
-    flex: 0 0 46%;
-    min-width: 170px;
-    padding: 1.1rem;
     scroll-snap-align: start;
-  }
-  .feature-slider-mobile .feature-card h3 {
-    font-size: 0.96rem;
-    line-height: 1.25;
-  }
-  .feature-slider-mobile .feature-card p {
-    font-size: 0.8125rem;
-    line-height: 1.45;
   }
 }
 
