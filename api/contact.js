@@ -69,7 +69,7 @@ module.exports = async function handler(req, res) {
   if (location.length < 2) {
     return res.status(422).json({
       success: false,
-      message: 'Please enter your city or area (e.g., Ichalkaranji, Kolhapur, Sangli).',
+      message: 'Please enter your city or state (e.g., Maharashtra, Karnataka, Goa).',
     });
   }
 

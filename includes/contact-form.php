@@ -123,7 +123,7 @@ if (!in_array($service, $allowed_services, true)) {
 }
 
 if (mb_strlen($location, 'UTF-8') < 2) {
-    respond(422, false, 'Please enter your city or area (e.g., Ichalkaranji, Kolhapur, Sangli).');
+    respond(422, false, 'Please enter your city or state (e.g., Maharashtra, Karnataka, Goa).');
 }
 
 if (mb_strlen($message, 'UTF-8') < 10) {
