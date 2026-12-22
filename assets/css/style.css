@@ -899,6 +899,46 @@ a.hero-info-value:hover {
   }
 }
 
+/* Why Choose Us: 2-card side-by-side horizontal slider (Mobile ONLY) */
+@media (max-width: 639px) {
+  .feature-slider-mobile {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 0.75rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-blue) #E2E7EE;
+  }
+  .feature-slider-mobile::-webkit-scrollbar {
+    height: 4px;
+  }
+  .feature-slider-mobile::-webkit-scrollbar-track {
+    background: #E2E7EE;
+    border-radius: 999px;
+  }
+  .feature-slider-mobile::-webkit-scrollbar-thumb {
+    background: var(--color-blue);
+    border-radius: 999px;
+  }
+  .feature-slider-mobile .feature-card {
+    flex: 0 0 46%;
+    min-width: 170px;
+    padding: 1.1rem;
+    scroll-snap-align: start;
+  }
+  .feature-slider-mobile .feature-card h3 {
+    font-size: 0.96rem;
+    line-height: 1.25;
+  }
+  .feature-slider-mobile .feature-card p {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+}
+
 /* Service Cards */
 .service-card {
   display: flex;
