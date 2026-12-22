@@ -171,6 +171,53 @@
   setupHorizontalSlider('why-slider', 'why-prev', 'why-next');
 
   /* --------------------------------------------------------------------------
+     3c. Four-Step Work Process Auto-Slider (Mobile Only, pauses on touch)
+     -------------------------------------------------------------------------- */
+  const processSlider = document.getElementById('process-slider');
+  if (processSlider && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const mobileMQ = window.matchMedia('(max-width: 639px)');
+    let timer = null;
+    let paused = false;
+
+    const advanceProcess = () => {
+      if (paused || !mobileMQ.matches) return;
+      const card = processSlider.querySelector('.step-card');
+      const step = card ? card.getBoundingClientRect().width + 16 : 300;
+      const maxScroll = processSlider.scrollWidth - processSlider.clientWidth;
+
+      if (processSlider.scrollLeft >= maxScroll - 8) {
+        processSlider.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        processSlider.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    };
+
+    const startAuto = () => {
+      if (!timer) timer = setInterval(advanceProcess, 3200);
+    };
+
+    const stopAuto = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    processSlider.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+    processSlider.addEventListener('touchend', () => {
+      setTimeout(() => { paused = false; }, 2000);
+    }, { passive: true });
+    processSlider.addEventListener('pointerenter', () => { paused = true; });
+    processSlider.addEventListener('pointerleave', () => { paused = false; });
+
+    if (mobileMQ.matches) startAuto();
+    mobileMQ.addEventListener('change', (e) => {
+      if (e.matches) startAuto();
+      else stopAuto();
+    });
+  }
+
+  /* --------------------------------------------------------------------------
      4. Gallery Category Filtering & Lightbox
      -------------------------------------------------------------------------- */
   const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');

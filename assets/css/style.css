@@ -998,6 +998,35 @@ a.hero-info-value:hover {
 }
 
 /* Process Steps */
+@media (max-width: 639px) {
+  .process-slider-mobile {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 0.75rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-blue-bright) rgba(255, 255, 255, 0.12);
+  }
+  .process-slider-mobile::-webkit-scrollbar {
+    height: 4px;
+  }
+  .process-slider-mobile::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+  }
+  .process-slider-mobile::-webkit-scrollbar-thumb {
+    background: var(--color-blue-bright);
+    border-radius: 999px;
+  }
+  .process-slider-mobile .step-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+}
+
 .step-card {
   padding: 1.75rem;
   background-color: var(--color-dark-grey);
