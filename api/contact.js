@@ -21,23 +21,54 @@ function clean(value, maxLen) {
     .slice(0, maxLen);
 }
 
+// Lightweight per-IP rate limiting (per warm serverless instance)
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const rateBuckets = new Map();
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const history = (rateBuckets.get(ip) || []).filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+  if (history.length >= RATE_LIMIT_MAX) {
+    rateBuckets.set(ip, history);
+    return true;
+  }
+  history.push(now);
+  rateBuckets.set(ip, history);
+  return false;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=UTF-8');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'no-store');
 
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, message: 'Method not allowed.' });
   }
 
+  const clientIp = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
+  if (isRateLimited(clientIp)) {
+    return res.status(429).json({
+      success: false,
+      message: 'Too many enquiries sent. Please try again in 15 minutes or call +91 9158284048 directly.',
+    });
+  }
+
   let payload = req.body;
   if (typeof payload === 'string') {
+    if (payload.length > 10240) {
+      return res.status(413).json({ success: false, message: 'Request payload is too large.' });
+    }
     try {
       payload = JSON.parse(payload);
     } catch {
       return res.status(400).json({ success: false, message: 'Invalid request payload.' });
     }
   }
-  payload = payload || {};
+  if (!payload || typeof payload !== 'object') {
+    return res.status(400).json({ success: false, message: 'Invalid request payload.' });
+  }
 
   // Honeypot spam protection
   if (String(payload.website_url || '').trim() !== '') {
