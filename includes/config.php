@@ -6,8 +6,8 @@
  * deploying to Hostinger shared hosting.
  */
 
-define('CONTACT_RECIPIENT_EMAIL', 'CONFIGURE_BUSINESS_EMAIL@YOUR-DOMAIN.COM');
-define('CONTACT_FROM_EMAIL', 'no-reply@YOUR-DOMAIN.COM');
+define('CONTACT_RECIPIENT_EMAIL', 'CONFIGURE_BUSINESS_EMAIL@sunshineindustrie.in');
+define('CONTACT_FROM_EMAIL', 'no-reply@sunshineindustrie.in');
 define('BUSINESS_NAME', 'Sunshine Aluminium And Steel');
 
 // Rate limiting: maximum submissions allowed per IP within the time window

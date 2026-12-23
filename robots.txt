@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /includes/
 
-Sitemap: https://YOUR-DOMAIN.COM/sitemap.xml
+Sitemap: https://sunshineindustrie.in/sitemap.xml
