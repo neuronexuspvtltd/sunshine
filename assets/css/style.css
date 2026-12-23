@@ -1806,6 +1806,27 @@ body {
   }
 }
 
+/* Mobile Direct Support cards: clean horizontal row (desktop untouched) */
+@media (max-width: 639px) {
+  .team-contact-list {
+    gap: 0.75rem;
+  }
+  .team-contact-list .contact-person {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.95rem 1.05rem;
+    border-radius: 10px;
+    border-left: 3px solid var(--color-blue);
+    box-shadow: 0 2px 10px rgba(16, 19, 24, 0.05);
+  }
+  .team-contact-list .contact-person .btn {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0.45rem 1rem;
+  }
+}
+
 /* Mobile & Small Tablets (<= 640px) */
 @media (max-width: 640px) {
   .hero {
