@@ -1827,6 +1827,39 @@ body {
   }
 }
 
+/* Compact footer layout on mobile only (tablet & desktop 100% unchanged) */
+@media (max-width: 639px) {
+  .site-footer {
+    padding-block: 2.25rem 4.75rem;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.35rem 1rem;
+    padding-bottom: 1.5rem;
+  }
+  .footer-grid > div:first-child,
+  .footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .footer-grid > div:first-child p:first-of-type {
+    display: none;
+  }
+  .footer-heading {
+    font-size: 0.9rem;
+    margin-bottom: 0.55rem;
+  }
+  .footer-links {
+    gap: 0.35rem;
+  }
+  .footer-links a {
+    font-size: 0.875rem;
+  }
+  .footer-bottom {
+    padding-top: 1rem;
+    font-size: 0.8125rem;
+  }
+}
+
 /* Mobile & Small Tablets (<= 640px) */
 @media (max-width: 640px) {
   .hero {
