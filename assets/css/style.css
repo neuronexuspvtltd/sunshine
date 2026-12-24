@@ -1442,7 +1442,7 @@ textarea.form-control {
 .site-footer {
   background-color: #0A0B0E;
   color: var(--color-silver);
-  padding-block: 4rem 2rem;
+  padding-block: 4rem 5.5rem;
   border-top: 1px solid var(--color-silver-dim);
 }
 
