@@ -1500,30 +1500,16 @@ textarea.form-control {
   font-size: 0.875rem;
 }
 
-.footer-credit {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
 .footer-credit-link {
-  display: inline-flex;
-  align-items: center;
+  color: var(--color-blue-bright);
+  font-weight: 600;
   text-decoration: none;
-  opacity: 0.92;
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
 .footer-credit-link:hover {
-  opacity: 1;
-  transform: translateY(-1px);
-}
-
-.footer-credit-logo {
-  display: block;
-  height: 19px;
-  width: auto;
-  mix-blend-mode: screen;
+  color: var(--color-white);
+  text-decoration: underline;
 }
 
 /* ==========================================================================
